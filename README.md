@@ -59,16 +59,6 @@ Options:
   -V, --version
 ```
 
-## Current status
-
-The implementation in [src/export.rs](/mnt/Data/Android/Tools/fdtdis/src/export.rs)
-already fixes two important classes of problems:
-
-- 4-byte aligned string properties such as `reg-names = "se_phys"` are no
-  longer emitted as raw cells
-- nodes that have multiple labels in `__symbols__` no longer lose those labels
-  during export
-
 ## Known limitations
 
 When comparing generated output against `xiaomi.dts`, the main remaining
@@ -91,6 +81,5 @@ Useful local checks:
 
 ```bash
 cargo test
-cargo run -- -i xiaomi.dtb -o /tmp/current-out.dts
+cargo run -- -i ./dtb/xiaomi.dtb -o ./xiaomi.dts
 ```
-
